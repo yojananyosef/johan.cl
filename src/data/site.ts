@@ -90,7 +90,7 @@ export const site: SiteData = {
 			name: 'Aletheia Studio',
 			description:
 				'Plataforma integral de estudio bíblico: biblioteca de 27 recursos, workspace de paneles acoplables, búsqueda FTS5, comentarios, mapas, cursos y Factbook. Flutter para escritorio y web.',
-			url: 'https://studio.johan.cl/',
+			url: 'https://yojananyosef.github.io/aletheia-studio/',
 			repo: 'https://github.com/yojananyosef/aletheia-studio',
 			status: 'live',
 		},
@@ -98,7 +98,7 @@ export const site: SiteData = {
 			name: 'Aletheia Reader',
 			description:
 				'Lector bíblico accesible con narración en audio, 9 versiones en español, modo sin conexión y accesibilidad WCAG 2.2 AAA.',
-			url: 'https://reader.johan.cl/',
+			url: 'https://yojananyosef.github.io/aletheia-reader/',
 			repo: 'https://github.com/yojananyosef/aletheia-reader',
 			status: 'live',
 		},
@@ -106,7 +106,7 @@ export const site: SiteData = {
 			name: 'Aletheia Gateway',
 			description:
 				'Estudio bíblico comparativo: hasta 5 versiones en paralelo de un catálogo de 22, con concordancia, comentarios y referencias cruzadas.',
-			url: 'https://gateway.johan.cl/',
+			url: 'https://yojananyosef.github.io/aletheia-gateway/',
 			repo: 'https://github.com/yojananyosef/aletheia-gateway',
 			status: 'live',
 		},
@@ -114,7 +114,7 @@ export const site: SiteData = {
 			name: 'Aletheia Chat',
 			description:
 				'Lectura bíblica conversacional: cada capítulo se lee como un chat entre sus protagonistas. PWA mobile-first con rutas por capítulo.',
-			url: 'https://chat.johan.cl/',
+			url: 'https://yojananyosef.github.io/aletheia-chat/',
 			repo: 'https://github.com/yojananyosef/aletheia-chat',
 			status: 'live',
 		},
@@ -122,7 +122,7 @@ export const site: SiteData = {
 			name: 'Aletheia Arcs',
 			description:
 				'Mapa interactivo de las 344.799 referencias cruzadas de la Biblia: arcos, hilos, texto original hebreo y griego, léxico Strong y glosas en español. Rust + WebAssembly.',
-			url: 'https://arcs.johan.cl/',
+			url: 'https://yojananyosef.github.io/aletheia-arcs/',
 			repo: 'https://github.com/yojananyosef/aletheia-arcs',
 			status: 'live',
 		},
@@ -130,7 +130,7 @@ export const site: SiteData = {
 			name: 'Aletheia Codex',
 			description:
 				'Lectura y análisis morfológico de la Biblia en hebreo, griego y latín: texto, transliteración, lexemas, glosas y sintaxis. Astro SSR + corpus Emdros.',
-			url: 'https://codex.johan.cl/',
+			url: 'https://yojananyosef.github.io/aletheia-codex/',
 			repo: 'https://github.com/yojananyosef/aletheia-codex',
 			status: 'live',
 		},
@@ -138,7 +138,7 @@ export const site: SiteData = {
 			name: 'Aletheia Timeline',
 			description:
 				'Timeline bíblico interactivo con 825 eventos, de la Creación a Apocalipsis: eras, periodos, versículos y referencias en una línea de tiempo horizontal.',
-			url: 'https://timeline.johan.cl/',
+			url: 'https://yojananyosef.github.io/aletheia-timeline/',
 			repo: 'https://github.com/yojananyosef/aletheia-timeline',
 			status: 'live',
 		},
