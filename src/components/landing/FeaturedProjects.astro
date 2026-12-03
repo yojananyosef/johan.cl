@@ -8,10 +8,12 @@ const statusBadge: Record<string, string> = {
 	mvp: 'badge-pill',
 	wip: 'badge-pill',
 	paused: 'badge-pill',
+	limited: 'badge-pill',
 }
 
 const statusLabel: Record<string, string> = {
 	paused: 'pausado',
+	limited: 'limitada',
 }
 
 const placeholders = [0, 1, 2]
@@ -66,7 +68,7 @@ const placeholders = [0, 1, 2]
 									) : (
 										<>
 											<a href={project.url} class="text-link" rel="noopener noreferrer">
-												Abrir app →
+												{project.status === 'limited' ? 'Abrir espejo →' : 'Abrir app →'}
 											</a>
 											{project.repo && (
 												<a href={project.repo} class="text-link" rel="noopener noreferrer">

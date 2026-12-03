@@ -30,7 +30,7 @@ export interface SiteProject {
 	description: string
 	url: string
 	repo?: string
-	status: 'mvp' | 'live' | 'wip' | 'paused'
+	status: 'mvp' | 'live' | 'wip' | 'paused' | 'limited'
 }
 
 export interface SiteMetric {
@@ -132,7 +132,7 @@ export const site: SiteData = {
 				'Espejo estático de lectura y análisis morfológico de la Biblia en hebreo, griego y latín: texto, transliteración, lexemas, glosas y sintaxis. La IA, las cuentas y el historial requieren el servidor SSR, temporalmente en pausa. Astro + corpus Emdros.',
 			url: 'https://yojananyosef.github.io/aletheia-codex/',
 			repo: 'https://github.com/yojananyosef/aletheia-codex',
-			status: 'live',
+			status: 'limited',
 		},
 		{
 			name: 'Aletheia Timeline',
