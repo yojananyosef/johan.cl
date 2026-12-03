@@ -146,15 +146,15 @@ export const site: SiteData = {
 			name: 'Aletheia Bridge',
 			description:
 				'Análisis exegético y estudio bíblico: lector interlineal griego/español, búsqueda full-text y análisis léxico-morfológico. Next.js + SQLite.',
-			url: 'https://github.com/yojananyosef/aletheia-bridge',
+			url: 'https://bridge.johan.cl/',
 			repo: 'https://github.com/yojananyosef/aletheia-bridge',
-			status: 'paused',
+			status: 'live',
 		},
 		{
 			name: 'Teolingo',
 			description:
-				'Aprendizaje de hebreo bíblico con morfología cromática, audio, repaso espaciado y accesibilidad neurocognitiva (IME). Next.js + Turso.',
-			url: 'https://github.com/yojananyosef/teolingo-v2',
+				'Aprendizaje de hebreo bíblico con morfología cromática, audio, repaso espaciado y accesibilidad neurocognitiva (IME). Next.js + Turso; vista previa estática disponible.',
+			url: 'https://teolingo.johan.cl/',
 			repo: 'https://github.com/yojananyosef/teolingo-v2',
 			status: 'paused',
 		},

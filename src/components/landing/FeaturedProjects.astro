@@ -49,9 +49,20 @@ const placeholders = [0, 1, 2]
 								<p class="mt-2 text-sm text-body">{project.description}</p>
 								<p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
 									{project.status === 'paused' ? (
-										<a href={project.url} class="text-link" rel="noopener noreferrer">
-											Ver repositorio →
-										</a>
+										project.repo && project.repo !== project.url ? (
+											<>
+												<a href={project.url} class="text-link" rel="noopener noreferrer">
+													Ver vista previa →
+												</a>
+												<a href={project.repo} class="text-link" rel="noopener noreferrer">
+													Repositorio →
+												</a>
+											</>
+										) : (
+											<a href={project.url} class="text-link" rel="noopener noreferrer">
+												Ver repositorio →
+											</a>
+										)
 									) : (
 										<>
 											<a href={project.url} class="text-link" rel="noopener noreferrer">
