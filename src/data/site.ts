@@ -129,7 +129,7 @@ export const site: SiteData = {
 		{
 			name: 'Aletheia Codex',
 			description:
-				'Lectura y análisis morfológico de la Biblia en hebreo, griego y latín: texto, transliteración, lexemas, glosas y sintaxis. Astro SSR + corpus Emdros. Espejo estático de consulta; la IA y las cuentas requieren el servidor completo.',
+				'Espejo estático de lectura y análisis morfológico de la Biblia en hebreo, griego y latín: texto, transliteración, lexemas, glosas y sintaxis. La IA, las cuentas y el historial requieren el servidor SSR, temporalmente en pausa. Astro + corpus Emdros.',
 			url: 'https://yojananyosef.github.io/aletheia-codex/',
 			repo: 'https://github.com/yojananyosef/aletheia-codex',
 			status: 'live',
