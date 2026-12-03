@@ -30,7 +30,7 @@ export interface SiteProject {
 	description: string
 	url: string
 	repo?: string
-	status: 'mvp' | 'live' | 'wip'
+	status: 'mvp' | 'live' | 'wip' | 'paused'
 }
 
 export interface SiteMetric {
@@ -141,6 +141,22 @@ export const site: SiteData = {
 			url: 'https://yojananyosef.github.io/aletheia-timeline/',
 			repo: 'https://github.com/yojananyosef/aletheia-timeline',
 			status: 'live',
+		},
+		{
+			name: 'Aletheia Bridge',
+			description:
+				'Análisis exegético y estudio bíblico: lector interlineal griego/español, búsqueda full-text y análisis léxico-morfológico. Next.js + SQLite.',
+			url: 'https://github.com/yojananyosef/aletheia-bridge',
+			repo: 'https://github.com/yojananyosef/aletheia-bridge',
+			status: 'paused',
+		},
+		{
+			name: 'Teolingo',
+			description:
+				'Aprendizaje de hebreo bíblico con morfología cromática, audio, repaso espaciado y accesibilidad neurocognitiva (IME). Next.js + Turso.',
+			url: 'https://github.com/yojananyosef/teolingo-v2',
+			repo: 'https://github.com/yojananyosef/teolingo-v2',
+			status: 'paused',
 		},
 	],
 	metrics: [],

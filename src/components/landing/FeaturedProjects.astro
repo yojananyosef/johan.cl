@@ -7,6 +7,11 @@ const statusBadge: Record<string, string> = {
 	live: 'badge-primary',
 	mvp: 'badge-pill',
 	wip: 'badge-pill',
+	paused: 'badge-pill',
+}
+
+const statusLabel: Record<string, string> = {
+	paused: 'pausado',
 }
 
 const placeholders = [0, 1, 2]
@@ -37,17 +42,27 @@ const placeholders = [0, 1, 2]
 									>
 										{project.name}
 									</a>
-									<span class={statusBadge[project.status] ?? 'badge-pill'}>{project.status}</span>
+									<span class={statusBadge[project.status] ?? 'badge-pill'}>
+										{statusLabel[project.status] ?? project.status}
+									</span>
 								</div>
 								<p class="mt-2 text-sm text-body">{project.description}</p>
 								<p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-									<a href={project.url} class="text-link" rel="noopener noreferrer">
-										Abrir app →
-									</a>
-									{project.repo && (
-										<a href={project.repo} class="text-link" rel="noopener noreferrer">
-											Repositorio →
+									{project.status === 'paused' ? (
+										<a href={project.url} class="text-link" rel="noopener noreferrer">
+											Ver repositorio →
 										</a>
+									) : (
+										<>
+											<a href={project.url} class="text-link" rel="noopener noreferrer">
+												Abrir app →
+											</a>
+											{project.repo && (
+												<a href={project.repo} class="text-link" rel="noopener noreferrer">
+													Repositorio →
+												</a>
+											)}
+										</>
 									)}
 								</p>
 							</li>
