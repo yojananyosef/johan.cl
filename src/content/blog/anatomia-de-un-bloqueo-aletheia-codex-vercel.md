@@ -57,7 +57,7 @@ La siguiente tabla resume el expediente. Las fuentes primarias son la API de Ver
 | Caché de lectura | `s-maxage=86400`, SWR de 7 días | Git `d8d975b7` | Confirmado |
 | Variantes indexables | `X-Robots-Tag: noindex, nofollow` | Git `953f140` | Confirmado |
 | Bots de IA en `/read/` | `403` en todas las rutas, no solo en variantes | Git `e5529643` | Confirmado |
-| Bots de IA en el borde | `403` para ClaudeBot y GPTBot, también en la raíz | Cloudflare | Confirmado |
+| Bots de IA en el borde | `403` para ClaudeBot y GPTBot en `/read/*`; en la raíz, otra capa | Cloudflare | Confirmado |
 | Límite en el borde | 10 peticiones cada 10 s por IP en `codex.johan.cl/read/*`; `429` al superar | Cloudflare | Confirmado |
 | Memoria aprovisionada | 631,8 GB-h frente a 360 incluidas | Análisis previo | Secundario |
 | CPU activa | 5 h 38 min frente a 4 h | Análisis previo | Secundario |
@@ -180,7 +180,7 @@ Lo que sigue es el plan que estoy aplicando. No es una receta universal; es lo q
 - [x] Retirar las variantes de los enlaces HTML y moverlas a formularios con botones (commit `d8d975b7`).
 - [x] Añadir `301` para crawlers, `403` para bots de IA, límite de variantes y `noindex` para variantes.
 - [x] Revisar el `robots.txt` y el `X-Robots-Tag` del espejo.
-- [ ] Desplegar `main` (hasta `70a39a4c`) cuando Vercel reactive el proyecto y verificar las respuestas en producción.
+- [ ] Desplegar `main` (código hasta `70a39a4c`; después solo documentación) cuando Vercel reactive el proyecto y verificar las respuestas en producción.
 - [ ] Mantener los espejos estáticos y verificar que cada subdominio redirija con `302` conservando ruta y *query string*.
 - [ ] Solicitar la reactivación en `vercel.com/help`; no esperar pasivamente al 26 de diciembre.
 - [ ] Conservar el expediente: análisis previos, consultas de API, commits y cabeceras HTTP.
@@ -264,6 +264,7 @@ Archivos y commits citados:
 - Commit `e5529643`: `403` para bots de IA en todo `/read/`, no solo en variantes (3 de diciembre).
 - Commit `24b2fa9f`: base `/aletheia-codex` fija al exportar y guarda en `publish:pages` (3 de diciembre).
 - Commit `70a39a4c`: pruebas e2e de los formularios y retirada del script inline del capítulo (3 de diciembre).
+- Commit `280d9d21`: documentación de la publicación en Pages y del borde de Cloudflare (4 de diciembre).
 - Cloudflare, zona `johan.cl`: ruleset de límite `97736474f841443b9aaeeaf2672cf539` y ruleset WAF `8e3d582e351e43549401ecb616048ef9` (4 de diciembre).
 - Commit `13e5b81`: último despliegue antes del bloqueo.
 - Análisis previo del incidente, 26 de noviembre de 2026, 12:44 (Chile).
