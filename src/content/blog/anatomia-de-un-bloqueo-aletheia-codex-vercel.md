@@ -1,13 +1,13 @@
 ---
 title: 'Anatomía de un bloqueo: Aletheia Codex y el límite de Vercel'
 description: 'Qué pasó cuando el lector expuso 23.184 variantes, cómo se agotó la memoria de Vercel y qué aprendimos.'
-pubDate: 2026-12-03
+pubDate: 2026-12-04
 tags: ['infraestructura', 'vercel', 'aletheia', 'seguridad', 'teología']
 draft: true
 showCitation: true
 ---
 
-*Un informe en primera persona: qué sabemos, qué inferimos y qué no podemos probar. Los datos se verificaron el 3 de diciembre de 2026; el estado de la cuenta puede cambiar.*
+*Un informe en primera persona: qué sabemos, qué inferimos y qué no podemos probar. Los datos se verificaron el 4 de diciembre de 2026; el estado de la cuenta puede cambiar.*
 
 El 26 de noviembre de 2026, a las 06:01 de la mañana en Chile, Vercel bloqueó todo el equipo `jhngtrrzs-projects`. No fue una caída, ni un cobro, ni un error de despliegue. Fue el límite de uso justo del plan Hobby: `FAIR_USE_LIMITS_EXCEEDED`, con `fluidDuration` como causa inmediata. En pocas horas, siete sitios que funcionaban —Codex, Arcs, Studio, Timeline, Chat, Gateway y Reader— comenzaron a responder `402 Payment Required`. La página que antes leía hebreo, griego y latín se convirtió en un mensaje de texto plano: `DEPLOYMENT_DISABLED`.
 
@@ -57,6 +57,8 @@ La siguiente tabla resume el expediente. Las fuentes primarias son la API de Ver
 | Caché de lectura | `s-maxage=86400`, SWR de 7 días | Git `d8d975b7` | Confirmado |
 | Variantes indexables | `X-Robots-Tag: noindex, nofollow` | Git `953f140` | Confirmado |
 | Bots de IA en `/read/` | `403` en todas las rutas, no solo en variantes | Git `e5529643` | Confirmado |
+| Bots de IA en el borde | `403` para ClaudeBot y GPTBot, también en la raíz | Cloudflare | Confirmado |
+| Límite en el borde | 10 peticiones cada 10 s por IP en `codex.johan.cl/read/*`; `429` al superar | Cloudflare | Confirmado |
 | Memoria aprovisionada | 631,8 GB-h frente a 360 incluidas | Análisis previo | Secundario |
 | CPU activa | 5 h 38 min frente a 4 h | Análisis previo | Secundario |
 | *User-agent* | 98% ClaudeBot | Análisis previo | Secundario |
@@ -73,8 +75,9 @@ Una advertencia sobre las métricas: el campo `function_execution_successful_gb_
 - **26 de noviembre, 06:01:19 (Chile).** Vercel bloquea el equipo por `FAIR_USE_LIMITS_EXCEEDED` (`fluidDuration`). Los siete dominios responden `402`; las copias en caché se agotan y los títulos visibles desaparecen.
 - **26 de noviembre, 12:16 (Chile).** Commit `593c97e`: `robots.txt`, bloqueo de variantes para bots de IA y `maxDuration: 60`. Lleva `[skip vercel]`.
 - **26 de noviembre, 12:44 (Chile).** Análisis previo del incidente: 631,8 GB-h de memoria aprovisionada, 5 h 38 min de CPU activa, 1.358 peticiones en las seis horas previas y 98% ClaudeBot.
-- **1–3 de diciembre.** Espejo estático en GitHub Pages, PWA, avisos de limitación y redirecciones `302` desde los subdominios.
+- **1–4 de diciembre.** Espejo estático en GitHub Pages, PWA, avisos de limitación y redirecciones `302` desde los subdominios.
 - **3 de diciembre.** Commits `953f140`, `d8d975b7` y `e5529643`, ya empujados a `main`: los enlaces del lector dejan de incluir variantes; las variantes pasan a formularios GET con botones, sin enlaces rastreables y con funcionamiento sin JavaScript. Se añaden `301` para crawlers, `403` para bots de IA en todo `/read/`, límite de 40 variantes por minuto, caché de 24 h con SWR de 7 días y `noindex` para variantes. No se despliega porque el proyecto sigue pausado.
+- **4 de diciembre.** Cloudflare: límite de 10 peticiones cada 10 s por IP en `codex.johan.cl/read/*` y bloqueo de bots de IA en el borde. Verificado con `429` en la petición 11 y `403` para ClaudeBot y GPTBot.
 - **26 de diciembre, 06:01 (Chile).** Reactivación prevista. Vercel documenta que una cuenta Hobby pausada no siempre se reactiva sola; la fecha es un mínimo, no una garantía.
 
 La cronología deja una pregunta incómoda: el pico empezó **después** del renombrado y del cambio de canonical. ¿Fue una coincidencia, una consecuencia de la nueva superficie indexable o una señal de intención? La respuesta honesta es que no lo sabemos. Lo que sí sabemos es que el cambio de nombre no fue la causa del costo; solo pudo facilitar el descubrimiento de las URLs.
@@ -151,6 +154,8 @@ La respuesta tuvo tres frentes.
 
 Después del incidente añadí una segunda capa en el código, los commits `953f140`, `d8d975b7` y `e5529643`, ya empujados a `main`. Lo más importante es que **los enlaces del lector ya no llevan variantes**: `?translit`, `?grammar`, `?gloss` y `?ai` se activan con formularios GET y botones. Un crawler que solo sigue `href` ya no encuentra el laberinto de 16 estados; un lector humano conserva los interruptores, y el capítulo no necesita ningún `<script>` para funcionar. Además, los crawlers conocidos que piden variantes reciben un `301` a la URL limpia, los bots de IA reciben `403` en todo `/read/` (no solo en las variantes), un límite de 40 variantes por minuto por IP corta las ráfagas, las variantes llevan `X-Robots-Tag: noindex, nofollow` y la lectura se cachea 24 horas con `stale-while-revalidate` de siete días mediante `Cache-Control`, `CDN-Cache-Control` y `Vercel-CDN-Cache-Control`. Son parches útiles, pero no una garantía: el `robots.txt` es advisory, el *user-agent* se puede falsificar, el límite en memoria no se comparte entre instancias si falta Upstash y el borde solo cacheará si respeta las cabeceras.
 
+**Defensa en el borde.** Con acceso a Cloudflare, añadí dos reglas sobre `codex.johan.cl`: un límite de 10 peticiones cada 10 segundos por IP para `/read/*` y un bloqueo de los bots de IA que ya figuran en el `robots.txt`. El plan Free solo permite ventanas de 10 segundos y bloqueos de 10 segundos, así que la regla es un freno, no una muralla. En la prueba, la petición 11 recibió `429` y se liberó a los 10 segundos; ClaudeBot y GPTBot recibieron `403` en `/read/*`. En la raíz ya los bloqueaba otra capa de Cloudflare, ajena a esta regla. El contenido sigue accesible directamente en GitHub Pages y el límite es por colocación, no global; aun así, cierra la puerta del dominio de marca y deja el comportamiento documentado.
+
 **Comunicación.** Actualicé `johan.cl` para distinguir «en vivo», «vista previa» y «limitada». Bridge figura como vivo; Teolingo, como vista previa estática; Codex, como versión limitada con enlace al espejo. La nota de Codex no dice «todo funciona»: dice qué funciona y qué no. Esa honestidad es parte del diseño.
 
 ## 7. Aprendizajes
@@ -186,8 +191,9 @@ Lo que sigue es el plan que estoy aplicando. No es una receta universal; es lo q
 - [x] Convertir las variantes de lectura en formularios con botones, sin enlaces rastreables en el HTML y sin romper el SSR sin JavaScript.
 - [ ] Llevar el interruptor al DOM (CSS/JS) para que activar una variante no requiera otra renderización del servidor.
 - [ ] Pre-renderizar los 1.449 capítulos base y cachearlos en el *edge*.
-- [ ] Bloquear bots de IA en Cloudflare (WAF o Transform Rules), no solo en la aplicación.
-- [ ] Añadir *rate limiting* por IP/ASN y un límite de concurrencia.
+- [x] Bloquear bots de IA en Cloudflare (WAF) para `codex.johan.cl/read/*` (4 de diciembre).
+- [x] Añadir *rate limiting* por IP en Cloudflare para `codex.johan.cl/read/*`; el plan Free limita la ventana a 10 s (4 de diciembre).
+- [ ] Añadir *rate limiting* por ASN y un límite de concurrencia, si el tráfico lo justifica.
 - [ ] Verificar `x-vercel-cache` en producción; si los HTML salen `MISS`, corregir `Vary`, cookies y claves de caché.
 - [ ] Configurar alertas de uso al 80% y al 100%, y un presupuesto de equipo.
 - [ ] Separar Codex del resto de proyectos; idealmente, en una cuenta o un equipo distinto.
@@ -258,6 +264,7 @@ Archivos y commits citados:
 - Commit `e5529643`: `403` para bots de IA en todo `/read/`, no solo en variantes (3 de diciembre).
 - Commit `24b2fa9f`: base `/aletheia-codex` fija al exportar y guarda en `publish:pages` (3 de diciembre).
 - Commit `70a39a4c`: pruebas e2e de los formularios y retirada del script inline del capítulo (3 de diciembre).
+- Cloudflare, zona `johan.cl`: ruleset de límite `97736474f841443b9aaeeaf2672cf539` y ruleset WAF `8e3d582e351e43549401ecb616048ef9` (4 de diciembre).
 - Commit `13e5b81`: último despliegue antes del bloqueo.
 - Análisis previo del incidente, 26 de noviembre de 2026, 12:44 (Chile).
 
