@@ -3,7 +3,7 @@ title: 'Anatomía de un bloqueo: Aletheia Codex y el límite de Vercel'
 description: 'Qué pasó cuando el lector expuso 23.184 variantes, cómo se agotó la memoria de Vercel y qué aprendimos.'
 pubDate: 2026-12-04
 tags: ['infraestructura', 'vercel', 'aletheia', 'seguridad', 'teología']
-draft: true
+draft: false
 showCitation: true
 ---
 
